@@ -54,14 +54,6 @@ myPID.Compute(); //Calls PID in the loop function
 
 During this define your measurement, output, setpoint, Kp, Ki, and Kd as doubles.
 
-### Step 3) Build your robot!
-
-First, mount the DC motors to the bottom of the breadboard. Then, attach the binder clip to raise the back side of the robot. After this, mount the battery pack onto the bottom of the robot. Make sure that it does not impede or block the movement of the wheels or get in the way of the binder clip.
-
-### Step 4) Let's drive
-
-Take note of the minimum speed necessary to move the whole car. This will likely be different than the minimum speed to solely drive the motors found in Lab 6.
-
 ## Part 2: App development
 
 ### Step 1) Create an App Inventor 2 account
