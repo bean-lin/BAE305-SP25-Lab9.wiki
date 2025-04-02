@@ -43,7 +43,7 @@ Begin with a copy of your robot code from Lab8. Include the library with the fol
 ```c++
 #include <PID_V2.h>;
 
-PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); //Creates instance before the functions are called
+PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); //Creates instance before the setup function is called
 
 myPID.SetTunings(Kp, Ki, Kd); //Initializes the PID in the setup function
 myPID.SetMode(AUTOMATIC);
