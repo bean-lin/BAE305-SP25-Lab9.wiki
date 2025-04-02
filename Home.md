@@ -41,7 +41,15 @@ Open ArduinoIDE and install the PID_v2 Library. This is found under Library Mana
 Begin with a copy of your robot code from Lab8. Include the library with the following code
 
 ```c++
-#include <PID_V2.h>
+#include <PID_V2.h>;
+
+PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); \\Creates instance before function is called
+
+myPID.SetTunings(Kp, Ki, Kd); \\Initializes the PID before the function
+myPID.SetMode(AUTOMATIC);
+
+
+myPID.Compute(); \\Calls PID (include in loop)
 ```
 
 ### Step 3) Build your robot!
