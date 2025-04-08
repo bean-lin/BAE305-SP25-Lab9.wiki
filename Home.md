@@ -20,15 +20,15 @@ This lab will require the following equipment:
 
 •	SparkFun Inventor’s kit
 
-o	RedBoard
+•	RedBoard
 
-o	Ultrasonic sensor
+•	Ultrasonic sensor
 
-o	Two motors
+•	Two motors
 
-o	Motor Driver
+•	Motor Driver
 
-o	Battery pack
+•	Battery pack
 
 ## Part 1: PID Use
 
@@ -54,39 +54,23 @@ myPID.Compute(); //Calls PID in the loop function
 
 During this define your measurement, output, setpoint, Kp, Ki, and Kd as doubles.
 
-## Part 2: App development
+## Part 2: Keep Your Distance
 
-### Step 1) Create an App Inventor 2 account
+### Step 1) Map the PID output to motor speed
 
-Visit [http://appinventor.mit.edu/explore/ai2/setup.html](http://appinventor.mit.edu/explore/ai2/setup.html) for instructions on account creation.
+### Step 2) Tune the system
 
-### Step 2) Create the project
+Modify Kp, Ki, and Kd until the robot is able to maintain a set distance from an object or wall. The method we used was to start with Ki and Kd set to zero and tune Kp in isolation. At this point Kp should be adjusted such that the robot begins to move at a reasonable speed when far away from the setpoint. If the robot drives in the opposite direction that it needs to, set the PID's mode of operation as "REVERSE" instead of "DIRECT" during declaration.
 
-Create a new project and incorporate the project member names for a unique ID. This will help ID the when downloaded. 
+Next, set Ki to a fraction of what Kp is. Modify Ki as needed to minimize the error between the robot's set point and the position it stops moving at. With Ki implemented the robot should reach the setpoint but may oscillate around the setpoint before it comes to rest.
 
-### Step 3) Design your app interface
-
-In the app **Designer** workspace, designate a button for serial communication initialization, a label to display communication strings from the Arduino, and interface options for robot controls. Ensure the robot has at least 3 speeds and 4 directions (forwards, backwards, left, and right).
-
-**Add app design screenshot**
-
-### Step 4) ???
-
-From the **Connectivity** section, include a **Serial** component and from the **Sensors* section, include a **Clock** element.
-
-### Step 5) App logic
-
-Switch to the **Blocks** section and produce the following block codes to communicate with the Arduino via Bluetooth APK app.
-
-**Add screenshot of blocks from website**
+Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in small increments as needed to minimize the amount of oscillations the robot performs around the setpoint. 
 
 # Results: 
 
+
+
 ## Part 1:
-
-**Robot minimum speed input????**
-
-The fully assembled robot is able to move forwards at a minimum of 50 out of 255 PWM (~20% Duty cycle). This is surprisingly similar to our results from Lab 6 where the minimum speed was also 50 out of 255 PWM. This indicates that the added weight of the assembled robot is not significantly different than the normal minimum motor load. However, when lowering the speed under 50, we did not notice one of the wheels moving while the other was stuck like in Lab 6.
 
 ## Part 2:
 
@@ -94,7 +78,7 @@ The fully assembled robot is able to move forwards at a minimum of 50 out of 255
 
 ## Discussion Question:
 
-**In Lab 6 we found out what was the minimum speed that will move the motors. What is the minimum speed that will move the complete car?**
+
 
 
 
