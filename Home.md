@@ -74,7 +74,24 @@ Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in 
 
 ## Part 2:
 
+Our final tuning values for the robot's PID system were:
+
+``` c++
+double Kp = 55, Ki = 2.5, Kd = 0.2;
+```
+
+With these values the robot was able to stabilize near the setpoint within five seconds of being moved. The robot was able to reach the setpoint regardless of it started too close to or far away from the wall. 
+
+The robot tended to overshoot by 1-2 cm and "wobble" around the setpoint before settling. Each wobble would be significantly smaller than the previous and the robot would settle after oscillating around the setpoint 3 times. An artist's recreation of this behavior is shown below.
+
+![](https://github.com/bean-lin/BAE305-SP25-Lab9/blob/main/PIDResponseSketch.png)
+
+_Figure 1. A sketch representing how the robot oscillated around the setpoint before settling._
+
+
+
 # Discussion: 
+
 
 ## Discussion Question:
 
