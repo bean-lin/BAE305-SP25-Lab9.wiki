@@ -55,6 +55,8 @@ During this define your measurement, output, setpoint, Kp, Ki, and Kd as doubles
 void setup() {
     myPID.SetTunings(Kp, Ki, Kd); //Initializes the PID in the setup function
     myPID.SetMode(AUTOMATIC);
+
+    // The rest of your setup (pins and motors) here.
 }
 ```
 
@@ -66,6 +68,8 @@ void loop() {
 
     //Calls PID in the loop function.
     myPID.Compute();  Changes the value of output based on Kp, Ki, Kd, measurement, and setpoint
+
+    // The rest of your loop code here (print setpoint, measurement, and output to serialmonitor. Set motor speed)
 }
 ```
 
