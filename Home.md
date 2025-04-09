@@ -12,11 +12,11 @@ In this lab, we explored the implementation of a PID controller using Arduino an
 
 # Methods/Tests: 
 
-_Objective: Familiarize yourself with the Arduino IDE and Red Board (Arduino UNO)._
+_Objective: Familiarize yourself with PID control systems._
 
 This lab will require the following equipment:
 
-•	A Computer running Arduino IDE, and Chrome Browser.
+•	A Computer running Arduino IDE.
 
 •	SparkFun Inventor’s kit
 
@@ -77,6 +77,8 @@ void loop() {
 ## Part 2: Keep Your Distance
 
 ### Step 1) Map the PID output to motor speed
+
+Without modification, the code that was set up in part 1 will only allow the robot to move forward. This is because myPID.compute() outputs a value between 0 and 255 whereas our motor controller accept values in a range from -255 to 255. To correct this, use an integer variable that is mapped from the PID's output to control the motor speed instead of using the output directly.    
 
 ### Step 2) Tune the system
 
