@@ -8,7 +8,7 @@
 
 # Lab Summary
 
-
+In this lab, we explored the implementation of a PID controller using Arduino and an ultrasonic sensor to maintain a constant distance from a wall. By configuring and tuning the PID parameters, we demonstrated how feedback control enables autonomous robot behavior.
 
 # Methods/Tests: 
 
