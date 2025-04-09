@@ -88,9 +88,9 @@ Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in 
 
 # Results: 
 
-
-
 ## Part 1:
+
+Our group found that the code worked for outputting values through serial communication. The code successfully compiled and allowed for our group to continue to the controlling and tuning stage for the robot.
 
 ## Part 2:
 
@@ -108,15 +108,12 @@ The robot tended to overshoot by 1-2 cm and "wobble" around the setpoint before 
 
 _Figure 1. A sketch representing how the robot oscillated around the setpoint before settling._
 
-
-
 # Discussion: 
 
+The first part of our lab was useful in showing the basics of PID controlling. We were able to see how to import a PID library and initialize all the necessary components to build our controls on. After our basic PID controls were imported, we were able to retrofit our code with the PID controls and compiled the code. We found that it was able to virtually complete all the necessary steps.
 
-## Discussion Question:
-
-
-
-
+During our second part, we focused on the mapping and tuning the PID to control our robot in real time. We used a methodic approach to tune the system, starting with only changing the Kp value. We then moved on to Ki and Kd to help correct error over time and dampen oscillating movements respectively. We also found that we had to switch our PID into REVERSE to keep the robot moving in the correct direction.
 
 # Conclusion: 
+
+This lab successfully introduced us to implementing a PID controller on an Arduino-based robot. We learned how to install and configure the PID library, integrate real-time sensor feedback, and tune the controller to achieve stable behavior. By methodically adjusting Kp, Ki, and Kd, we were able to minimize error and oscillation, allowing the robot to maintain a consistent distance from obstacles. The lab demonstrated how feedback control systems operate and reinforced the importance of careful tuning and system integration in mechatronics.
