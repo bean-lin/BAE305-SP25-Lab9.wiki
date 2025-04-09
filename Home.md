@@ -43,16 +43,32 @@ Begin with a copy of your robot code from Lab8. Include the library with the fol
 ```c++
 #include <PID_V2.h>;
 
+double Kp, Ki, Kd;
+double measurement, output, setpoint;
+
 PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); //Creates instance before the setup function is called
-
-myPID.SetTunings(Kp, Ki, Kd); //Initializes the PID in the setup function
-myPID.SetMode(AUTOMATIC);
-
-
-myPID.Compute(); //Calls PID in the loop function
 ```
 
-During this define your measurement, output, setpoint, Kp, Ki, and Kd as doubles.
+During this define your measurement, output, setpoint, Kp, Ki, and Kd as doubles. Additionally, initialize the PID object within setup using the functions below.
+
+``` c++
+void setup() {
+    myPID.SetTunings(Kp, Ki, Kd); //Initializes the PID in the setup function
+    myPID.SetMode(AUTOMATIC);
+}
+```
+
+Lastly, call myPID.Compute() at the start of loop(). Remove any code that relies on user input to function. Compile the code and address any errors that arise before moving on to the next part. 
+
+``` c++
+void loop() {
+    distanceCheck(); //Sets measurement to the distance the sonic sensor is away from an obstacle
+
+    //Calls PID in the loop function.
+    myPID.Compute();  Changes the value of output based on Kp, Ki, Kd, measurement, and setpoint
+}
+```
+
 
 ## Part 2: Keep Your Distance
 
