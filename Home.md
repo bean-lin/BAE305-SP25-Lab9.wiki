@@ -8,7 +8,7 @@
 
 # Lab Summary
 
-In this lab, we explored the implementation of a PID controller using Arduino and an ultrasonic sensor to maintain a constant distance from a wall. By configuring and tuning the PID parameters, we demonstrated how feedback control enables autonomous robot behavior.
+In this lab, we explored how a PID controller can be used to maintain a system's output at a set value through experimentation with the wheeled robot we assembled in the previous two labs. By configuring and tuning the PID parameters, we demonstrated how feedback control enables autonomous robot behavior. This lab additionally served as an introduction to Arduino's library manager and the use of objects and methods that are not included within Arduino's standard library. 
 
 # Methods/Tests: 
 
@@ -92,7 +92,13 @@ Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in 
 
 ## Part 1:
 
-Our group found that the code worked for outputting values through serial communication. The code successfully compiled and allowed for our group to continue to the controlling and tuning stage for the robot.
+Our group found that the code worked for outputting values through serial communication. The code successfully compiled and allowed for our group to continue to the controlling and tuning stage for the robot. 
+
+To pass the distance the sonic sensor read to the PID controller we modified our distanceCheck() function. In previous labs this function was used to pass back a variable to halt the robot if an obstacle was nearby. This functionality was removed and the function now writes the distance it calculates directly to the globally declared variable measurement, which the PID controller uses as its input. 
+
+``` c++
+  measurement = (duration*.0343)/2; // Stores the distance measured by the sonic sensor in cm
+```
 
 ## Part 2:
 
